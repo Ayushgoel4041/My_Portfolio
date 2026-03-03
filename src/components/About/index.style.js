@@ -178,6 +178,4 @@ export const ProfileImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
-  border: 5px solid ${props => props.theme.colors.dark};
 `;

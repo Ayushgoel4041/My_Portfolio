@@ -5,27 +5,28 @@ import * as S from './index.style';
 const education = [
   {
     id: 1,
-    degree: 'Bachelor of Science in Computer Science',
-    institution: 'University of Technology',
-    period: '2016 - 2020',
+    degree: 'B.Tech in Computer Science',
+    institution: 'ITS Engineering College',
+    period: '2020 - 2024',
     description: 'Focused on software engineering, algorithms, and web development. Graduated with honors.',
-    gpa: '3.8/4.0',
+    gpa: '4.1/5.0',
   },
+
   {
     id: 2,
-    degree: 'Full Stack Web Development Bootcamp',
-    institution: 'Tech Academy',
-    period: '2019',
-    description: 'Intensive 6-month program covering modern web technologies and best practices.',
-    gpa: 'Certificate',
+    degree: 'High School Diploma',
+    institution: 'Delhi Public School',
+    period: '2019 - 2020',
+    description: 'Graduated with focus on mathematics and science.',
+    gpa: '92%',
   },
   {
     id: 3,
-    degree: 'High School Diploma',
-    institution: 'Central High School',
-    period: '2012 - 2016',
-    description: 'Graduated with focus on mathematics and science.',
-    gpa: '4.0/4.0',
+    degree: 'Secondary School',
+    institution: 'Delhi Public School',
+    period: '2017-2018',
+    description: 'Focused on all subjects',
+    gpa: '94%',
   },
 ];
 

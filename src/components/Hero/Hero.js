@@ -39,17 +39,17 @@ const Hero = () => {
           >
             <S.Greeting>Hello, I'm</S.Greeting>
             <S.Name>
-              <S.NameText>John</S.NameText>
-              <S.NameText gradient>Doe</S.NameText>
+              <S.NameText>Urvashi</S.NameText>
+              <S.NameText gradient>Sharma</S.NameText>
             </S.Name>
             <S.Title>
-              <S.TitleWord>Full</S.TitleWord>
-              <S.TitleWord>Stack</S.TitleWord>
-              <S.TitleWord>Developer</S.TitleWord>
+              <S.TitleWord>Software</S.TitleWord>
+              <S.TitleWord>Engineer</S.TitleWord>
             </S.Title>
             <S.Description>
-              I create amazing web experiences with modern technologies.
-              Passionate about building scalable applications and beautiful user interfaces.
+            Software Engineer building scalable, AI-powered web & mobile applications with React, React Native & Django.
+
+I specialize in creating performant, modular frontend architectures and integrating intelligent backend systems to deliver business-driven solutions.
             </S.Description>
             <S.ButtonContainer>
               <motion.div

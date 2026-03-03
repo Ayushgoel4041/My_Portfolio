@@ -6,10 +6,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { name: 'GitHub', icon: '💻', url: 'https://github.com' },
-    { name: 'LinkedIn', icon: '💼', url: 'https://linkedin.com' },
-    { name: 'Twitter', icon: '🐦', url: 'https://twitter.com' },
-    { name: 'Email', icon: '📧', url: 'mailto:john.doe@example.com' },
+    { name: 'GitHub', icon: '💻', url: 'https://github.com/Urvashi-sharma30' },
+    { name: 'LinkedIn', icon: '💼', url: 'https://www.linkedin.com/in/urvashi-sharma-54259021b' },
+    { name: 'Email', icon: '📧', url: 'mailto:urvashisharma983@gmail.com' },
   ];
 
   return (

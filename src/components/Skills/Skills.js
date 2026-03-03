@@ -7,22 +7,24 @@ const skillCategories = [
     category: 'Frontend',
     skills: [
       { name: 'React', level: 90 },
+      { name: 'React Native', level: 85 },
+      { name: 'Redux', level: 85 },
       { name: 'JavaScript', level: 95 },
       { name: 'TypeScript', level: 85 },
       { name: 'HTML/CSS', level: 95 },
-      { name: 'Next.js', level: 80 },
       { name: 'Vue.js', level: 75 },
     ],
   },
   {
     category: 'Backend',
     skills: [
-      { name: 'Node.js', level: 90 },
-      { name: 'Express', level: 88 },
-      { name: 'Python', level: 85 },
-      { name: 'MongoDB', level: 85 },
-      { name: 'PostgreSQL', level: 80 },
-      { name: 'REST APIs', level: 90 },
+      { name: 'Node.js', level: 70 },
+      { name: 'Express', level: 68 },
+      { name: 'Python', level: 75 },
+      { name: 'MongoDB', level: 75 },
+      { name: 'SQL', level: 75 },
+      { name: 'PostgreSQL', level: 60 },
+      { name: 'REST APIs', level: 70 },
     ],
   },
   {
@@ -32,8 +34,10 @@ const skillCategories = [
       { name: 'Docker', level: 75 },
       { name: 'AWS', level: 80 },
       { name: 'CI/CD', level: 75 },
-      { name: 'GraphQL', level: 70 },
       { name: 'Firebase', level: 85 },
+      { name: 'GitHub Copilot,', level: 95 },
+      { name: 'Cursor IDE', level: 95 },
+
     ],
   },
 ];

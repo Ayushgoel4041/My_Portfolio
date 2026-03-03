@@ -41,33 +41,30 @@ const About = () => {
           <S.AboutTextContainer>
             <motion.div variants={itemVariants}>
               <S.AboutText>
-                I'm a passionate Full Stack Developer with a love for creating
-                innovative web applications. With expertise in modern technologies,
-                I bring ideas to life through clean code and beautiful design.
+              I’m a Software Engineer with experience developing scalable web applications using React.js, React Native, Redux, TypeScript, and Django. I focus on building modular, component-driven systems that are maintainable, high-performing, and business-oriented.
               </S.AboutText>
             </motion.div>
             <motion.div variants={itemVariants}>
               <S.AboutText>
-                My journey in web development started with curiosity and has evolved
-                into a career focused on building scalable, user-friendly applications.
-                I enjoy solving complex problems and turning them into simple,
-                elegant solutions.
+              Currently working at INADEV, I design and develop internal platforms used across HR, management, and operations teams. I also build AI-powered features using OpenAI APIs and implement analytics tracking to improve product visibility and decision-making.
+
+              <div>I enjoy solving real-world problems, optimizing performance, and building systems that scale.</div>
               </S.AboutText>
             </motion.div>
             <motion.div variants={itemVariants}>
               <S.StatsContainer>
-                <S.StatItem>
+                {/* <S.StatItem>
                   <S.StatNumber>50+</S.StatNumber>
                   <S.StatLabel>Projects Completed</S.StatLabel>
-                </S.StatItem>
+                </S.StatItem> */}
                 <S.StatItem>
-                  <S.StatNumber>3+</S.StatNumber>
+                  <S.StatNumber>2+</S.StatNumber>
                   <S.StatLabel>Years Experience</S.StatLabel>
                 </S.StatItem>
-                <S.StatItem>
+                {/* <S.StatItem>
                   <S.StatNumber>30+</S.StatNumber>
                   <S.StatLabel>Happy Clients</S.StatLabel>
-                </S.StatItem>
+                </S.StatItem> */}
               </S.StatsContainer>
             </motion.div>
           </S.AboutTextContainer>
@@ -82,7 +79,7 @@ const About = () => {
           <S.ImageContainer>
             <S.ImageWrapper>
               <S.GradientBorder />
-              <S.ProfileImage src="https://via.placeholder.com/400x400/6366f1/ffffff?text=Profile" alt="Profile" />
+              <S.ProfileImage src="/image.png" alt="Profile" />
             </S.ImageWrapper>
           </S.ImageContainer>
         </motion.div>

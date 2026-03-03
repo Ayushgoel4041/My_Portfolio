@@ -25,10 +25,10 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: '📧', label: 'Email', value: 'john.doe@example.com', link: 'mailto:john.doe@example.com' },
-    { icon: '📱', label: 'Phone', value: '+1 (555) 123-4567', link: 'tel:+15551234567' },
-    { icon: '📍', label: 'Location', value: 'San Francisco, CA', link: '#' },
-    { icon: '💼', label: 'LinkedIn', value: 'linkedin.com/in/johndoe', link: 'https://linkedin.com' },
+    { icon: '📧', label: 'Email', value: 'urvashisharma983@gmail.com', link: 'mailto:urvashisharma983@gmail.com' },
+    { icon: '📱', label: 'Phone', value: '+91-7417069005', link: 'tel:+917417069005' },
+    { icon: '📍', label: 'Location', value: 'Noida, India', link: '#' },
+    { icon: '💼', label: 'LinkedIn', value: 'linkedin.com/in/Urvashi-sharma', link: 'https://www.linkedin.com/in/urvashi-sharma-54259021b' },
   ];
 
   return (
