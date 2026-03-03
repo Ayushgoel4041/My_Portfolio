@@ -5,18 +5,18 @@ import * as S from './index.style';
 const projects = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
-    description: 'A full-featured e-commerce platform with payment integration, user authentication, and admin dashboard.',
-    technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+    title: 'Safe Dating App',
+    description: 'A secure and scalable dating platform with intelligent matching and AI-powered interactions.',
+    technologies: ['React Native', 'Redux' , 'WebSockets' ,'Firebase' , 'OpenAI APIs'],
     image: 'https://via.placeholder.com/600x400/6366f1/ffffff?text=E-Commerce',
     link: '#',
     github: '#',
   },
   {
     id: 2,
-    title: 'Task Management App',
-    description: 'Collaborative task management application with real-time updates and team collaboration features.',
-    technologies: ['React', 'Firebase', 'Material-UI'],
+    title: 'Gemini Clone (Crypto Dashboard)',
+    description: 'A responsive cryptocurrency trading interface built using modular architecture.',
+    technologies: ['React', 'JavaScript' , 'Tailwind', 'Firebase', 'Material-UI'],
     image: 'https://via.placeholder.com/600x400/8b5cf6/ffffff?text=Task+App',
     link: '#',
     github: '#',
@@ -32,31 +32,31 @@ const projects = [
   },
   {
     id: 4,
-    title: 'Weather App',
-    description: 'Beautiful weather application with location-based forecasts and interactive maps.',
-    technologies: ['React', 'OpenWeather API', 'Chart.js'],
+    title: 'Crown E-Commerce Platform',
+    description: 'Full-stack e-commerce platform with:',
+    technologies: ['React.js', 'Node.js' ,'Express' , 'Tailwind', 'Chart.js'],
     image: 'https://via.placeholder.com/600x400/6366f1/ffffff?text=Weather',
     link: '#',
     github: '#',
   },
   {
     id: 5,
-    title: 'Blog Platform',
+    title: 'HRMS Platform',
     description: 'Modern blogging platform with markdown support, SEO optimization, and comment system.',
-    technologies: ['Next.js', 'Sanity CMS', 'Tailwind CSS'],
+    technologies: ['React.js', 'Tailwind CSS' , 'Python' , 'Django ' , 'PostgreSQL'],
     image: 'https://via.placeholder.com/600x400/8b5cf6/ffffff?text=Blog',
     link: '#',
     github: '#',
   },
-  {
-    id: 6,
-    title: 'Fitness Tracker',
-    description: 'Comprehensive fitness tracking application with workout plans and progress analytics.',
-    technologies: ['React Native', 'Firebase', 'Chart.js'],
-    image: 'https://via.placeholder.com/600x400/ec4899/ffffff?text=Fitness',
-    link: '#',
-    github: '#',
-  },
+  // {
+  //   id: 6,
+  //   title: 'Fitness Tracker',
+  //   description: 'Comprehensive fitness tracking application with workout plans and progress analytics.',
+  //   technologies: ['React Native', 'Firebase', 'Chart.js'],
+  //   image: 'https://via.placeholder.com/600x400/ec4899/ffffff?text=Fitness',
+  //   link: '#',
+  //   github: '#',
+  // },
 ];
 
 const Projects = () => {
@@ -85,15 +85,15 @@ const Projects = () => {
           >
             <S.ProjectCard>
               <S.ProjectImageContainer>
-                <S.ProjectImage src={project.image} alt={project.title} />
+                {/* <S.ProjectImage src={project.image} alt={project.title} /> */}
                 <S.ProjectOverlay>
                   <S.ProjectLinks>
-                    <S.ProjectLink href={project.link} target="_blank" rel="noopener noreferrer">
+                    {/* <S.ProjectLink href={project.link} target="_blank" rel="noopener noreferrer">
                       🔗 Live
                     </S.ProjectLink>
                     <S.ProjectLink href={project.github} target="_blank" rel="noopener noreferrer">
                       💻 Code
-                    </S.ProjectLink>
+                    </S.ProjectLink> */}
                   </S.ProjectLinks>
                 </S.ProjectOverlay>
               </S.ProjectImageContainer>
