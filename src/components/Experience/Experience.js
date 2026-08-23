@@ -77,8 +77,8 @@ const Experience = () => {
         {experiences.map((exp, index) => (
           <motion.div
             key={exp.id}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.2 }}
           >
@@ -86,12 +86,13 @@ const Experience = () => {
               <S.TimelineContent>
                 <S.ExperiencePeriod>{exp.period}</S.ExperiencePeriod>
                 <S.ExperienceTitle>{exp.title}</S.ExperienceTitle>
-                <S.ExperienceCompany>{exp.company}{exp.location ? ` · ${exp.location}` : ''}</S.ExperienceCompany>
+                <S.ExperienceCompany>{exp.company}</S.ExperienceCompany>
+                {exp.location && <S.ExperienceLocation>{exp.location}</S.ExperienceLocation>}
                 <S.ExperienceDescription>
                   {exp.description.map((desc, index) => (
-                    <div key={index}>
+                    <S.DescriptionItem key={index}>
                       {index + 1}. {desc}
-                    </div>
+                    </S.DescriptionItem>
                   ))}
                 </S.ExperienceDescription>
                 <S.TechStack>

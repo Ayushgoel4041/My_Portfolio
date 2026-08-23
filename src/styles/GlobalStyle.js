@@ -10,6 +10,7 @@ const GlobalStyle = createGlobalStyle`
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
   body {
@@ -20,9 +21,16 @@ const GlobalStyle = createGlobalStyle`
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 
-  /* Better touch targets for mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
   button, a {
     -webkit-tap-highlight-color: transparent;
   }
@@ -33,7 +41,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar-track {
@@ -47,6 +55,12 @@ const GlobalStyle = createGlobalStyle`
 
   ::-webkit-scrollbar-thumb:hover {
     background: ${props => props.theme.colors.secondary};
+  }
+
+  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
   }
 `;
 

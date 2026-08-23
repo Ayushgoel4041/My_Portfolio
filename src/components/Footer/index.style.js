@@ -2,17 +2,9 @@ import styled from 'styled-components';
 
 export const FooterContainer = styled.footer`
   background: ${props => props.theme.colors.darkSecondary};
-  padding: 3rem 2rem 1.5rem;
-  border-top: 1px solid rgba(99, 102, 241, 0.2);
+  padding: clamp(2rem, 5vw, 3rem) ${props => props.theme.spacing.sectionX} 1.5rem;
+  border-top: 1px solid ${props => props.theme.colors.cardBorder};
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 2rem 1.25rem 1rem;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding: 1.5rem 1rem 1rem;
-  }
 `;
 
 export const FooterContent = styled.div`
@@ -20,17 +12,16 @@ export const FooterContent = styled.div`
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  gap: clamp(1.5rem, 4vw, 3rem);
   margin-bottom: 2rem;
 
   @media (max-width: ${props => props.theme.breakpoints.tablet}) {
     grid-template-columns: 1fr;
-    gap: 2rem;
   }
 `;
 
 export const FooterLogo = styled.h3`
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
   font-weight: 700;
   background: ${props => props.theme.colors.gradient};
   -webkit-background-clip: text;
@@ -42,13 +33,14 @@ export const FooterLogo = styled.h3`
 export const FooterDescription = styled.p`
   color: ${props => props.theme.colors.textSecondary};
   line-height: 1.8;
-  max-width: 300px;
+  max-width: 100%;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
 `;
 
 export const FooterLinks = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  gap: clamp(1rem, 3vw, 2rem);
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     grid-template-columns: 1fr;
@@ -58,14 +50,14 @@ export const FooterLinks = styled.div`
 export const FooterSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
 `;
 
 export const FooterTitle = styled.h4`
   color: ${props => props.theme.colors.text};
   font-weight: 600;
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  margin-bottom: 0.25rem;
 `;
 
 export const FooterLinkList = styled.div`
@@ -78,51 +70,58 @@ export const FooterLink = styled.a`
   color: ${props => props.theme.colors.textSecondary};
   text-decoration: none;
   transition: color 0.3s ease;
-  font-size: 0.95rem;
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
 
-  &:hover {
-    color: ${props => props.theme.colors.primary};
+  @media (hover: hover) {
+    &:hover {
+      color: ${props => props.theme.colors.primary};
+    }
   }
 `;
 
 export const SocialLinks = styled.div`
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 `;
 
 export const SocialLink = styled.a`
-  width: 45px;
-  height: 45px;
+  width: clamp(40px, 10vw, 45px);
+  height: clamp(40px, 10vw, 45px);
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(99, 102, 241, 0.1);
   border: 1px solid rgba(99, 102, 241, 0.3);
   border-radius: 12px;
-  font-size: 1.5rem;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
   text-decoration: none;
   transition: all 0.3s ease;
   cursor: pointer;
 
-  &:hover {
-    background: ${props => props.theme.colors.gradient};
-    border-color: ${props => props.theme.colors.primary};
-    box-shadow: ${props => props.theme.shadows.glow};
-    transform: scale(1.2) rotate(5deg);
+  @media (hover: hover) {
+    &:hover {
+      background: ${props => props.theme.colors.gradient};
+      border-color: ${props => props.theme.colors.primary};
+      box-shadow: ${props => props.theme.shadows.glow};
+      transform: scale(1.1);
+    }
   }
 `;
 
 export const FooterBottom = styled.div`
   max-width: 1200px;
   margin: 0 auto;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(99, 102, 241, 0.2);
+  padding-top: 1.5rem;
+  border-top: 1px solid ${props => props.theme.colors.cardBorder};
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     flex-direction: column;
@@ -132,10 +131,10 @@ export const FooterBottom = styled.div`
 
 export const Copyright = styled.p`
   color: ${props => props.theme.colors.textSecondary};
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
 `;
 
 export const FooterNote = styled.p`
   color: ${props => props.theme.colors.textSecondary};
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
 `;

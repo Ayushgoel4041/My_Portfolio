@@ -4,40 +4,74 @@ import * as S from './index.style';
 
 const skillCategories = [
   {
-    category: 'Frontend',
+    category: 'Languages',
     skills: [
-      { name: 'React', level: 90 },
+      { name: 'JavaScript (ES6+)', level: 95 },
+      { name: 'TypeScript', level: 90 },
+      { name: 'Python', level: 80 },
+      { name: 'HTML5', level: 95 },
+      { name: 'CSS3', level: 90 },
+    ],
+  },
+  {
+    category: 'Frameworks & Libraries',
+    skills: [
+      { name: 'React.js', level: 95 },
       { name: 'React Native', level: 85 },
-      { name: 'Redux', level: 85 },
-      { name: 'JavaScript', level: 95 },
-      { name: 'TypeScript', level: 85 },
-      { name: 'HTML/CSS', level: 95 },
-      { name: 'Vue.js', level: 75 },
+      { name: 'Redux', level: 90 },
+      { name: 'React Router', level: 88 },
+      { name: 'Material UI', level: 85 },
+      { name: 'Tailwind CSS', level: 85 },
     ],
   },
   {
-    category: 'Backend',
+    category: 'APIs & Architecture',
     skills: [
-      { name: 'Node.js', level: 70 },
-      { name: 'Express', level: 68 },
-      { name: 'Python', level: 75 },
-      { name: 'MongoDB', level: 75 },
-      { name: 'SQL', level: 75 },
-      { name: 'PostgreSQL', level: 60 },
-      { name: 'REST APIs', level: 70 },
+      { name: 'RESTful APIs', level: 90 },
+      { name: 'MVC Architecture', level: 85 },
+      { name: 'Component-Driven Architecture', level: 92 },
+      { name: 'Modular Architecture', level: 90 },
     ],
   },
   {
-    category: 'Tools & Others',
+    category: 'Performance & Quality',
     skills: [
-      { name: 'Git', level: 90 },
-      { name: 'Docker', level: 75 },
-      { name: 'AWS', level: 80 },
-      { name: 'CI/CD', level: 75 },
-      { name: 'Firebase', level: 85 },
-      { name: 'GitHub Copilot,', level: 95 },
-      { name: 'Cursor IDE', level: 95 },
-
+      { name: 'Code Splitting', level: 90 },
+      { name: 'Lazy Loading', level: 90 },
+      { name: 'Sentry', level: 85 },
+      { name: 'New Relic', level: 80 },
+      { name: 'Google Analytics (GA4)', level: 85 },
+      { name: 'GTM', level: 85 },
+    ],
+  },
+  {
+    category: 'Databases',
+    skills: [
+      { name: 'PostgreSQL', level: 75 },
+      { name: 'MongoDB', level: 80 },
+    ],
+  },
+  {
+    category: 'Dev Tools & Platforms',
+    skills: [
+      { name: 'Git', level: 92 },
+      { name: 'GitLab', level: 85 },
+      { name: 'Jenkins', level: 75 },
+      { name: 'AWS (Basics)', level: 70 },
+      { name: 'Agile/Scrum', level: 90 },
+      { name: 'GitHub Copilot', level: 90 },
+      { name: 'Cursor IDE', level: 90 },
+    ],
+  },
+  {
+    category: 'AI / LLM Engineering',
+    skills: [
+      { name: 'OpenAI GPT APIs', level: 88 },
+      { name: 'Prompt Engineering', level: 90 },
+      { name: 'RAG', level: 85 },
+      { name: 'Vector Search', level: 80 },
+      { name: 'Google Gemini API', level: 82 },
+      { name: 'n8n Workflow Automation', level: 80 },
     ],
   },
 ];
