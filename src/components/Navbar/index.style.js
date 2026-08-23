@@ -12,46 +12,40 @@ export const NavbarContainer = styled.nav`
   backdrop-filter: ${props => props.scrolled ? 'blur(10px)' : 'none'};
   transition: all 0.3s ease;
   padding: 1rem 0;
+  padding-top: calc(1rem + env(safe-area-inset-top));
   box-shadow: ${props => props.scrolled 
     ? '0 4px 20px rgba(0, 0, 0, 0.3)' 
     : 'none'};
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 0.75rem 0;
+    padding-top: calc(0.75rem + env(safe-area-inset-top));
   }
 `;
 
 export const NavContent = styled.div`
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 ${props => props.theme.spacing.sectionX};
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: relative;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 0 1.25rem;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding: 0 1rem;
-  }
 `;
 
 export const Logo = styled.div`
   cursor: pointer;
   transition: transform 0.3s ease;
+  z-index: 1002;
 
-  &:hover {
-    transform: scale(1.05);
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.05);
+    }
   }
 `;
 
 export const LogoText = styled.h1`
-  font-size: 1.5rem;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
   font-weight: 700;
   background: ${props => props.theme.colors.gradient};
   -webkit-background-clip: text;
@@ -61,7 +55,7 @@ export const LogoText = styled.h1`
 
 export const NavLinks = styled.div`
   display: flex;
-  gap: 2rem;
+  gap: clamp(1rem, 2vw, 2rem);
   align-items: center;
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
@@ -77,9 +71,16 @@ export const NavLink = styled.a`
   cursor: pointer;
   position: relative;
   transition: color 0.3s ease;
+  white-space: nowrap;
 
-  &:hover {
-    color: ${props => props.theme.colors.primary};
+  @media (hover: hover) {
+    &:hover {
+      color: ${props => props.theme.colors.primary};
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
   }
 
   &::after {
@@ -91,10 +92,6 @@ export const NavLink = styled.a`
     height: 2px;
     background: ${props => props.theme.colors.gradient};
     transition: width 0.3s ease;
-  }
-
-  &:hover::after {
-    width: 100%;
   }
 `;
 
@@ -108,6 +105,7 @@ export const MobileMenuButton = styled.button`
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  z-index: 1002;
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     display: flex;
@@ -144,29 +142,43 @@ export const Hamburger = styled.div`
   }
 `;
 
+export const MobileMenuOverlay = styled.div`
+  display: none;
+
+  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    opacity: ${props => props.open ? '1' : '0'};
+    visibility: ${props => props.open ? 'visible' : 'hidden'};
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+`;
+
 export const MobileMenu = styled.div`
   display: none;
-  flex-direction: column;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 0.5rem;
-  background: rgba(15, 23, 42, 0.98);
-  backdrop-filter: blur(20px);
-  padding: 1rem;
-  gap: 0.25rem;
-  transform: ${props => props.open ? 'translateY(0)' : 'translateY(-10px)'};
-  opacity: ${props => props.open ? '1' : '0'};
-  visibility: ${props => props.open ? 'visible' : 'hidden'};
-  pointer-events: ${props => props.open ? 'auto' : 'none'};
-  transition: all 0.3s ease;
-  border-radius: 0 0 16px 16px;
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    padding: calc(5rem + env(safe-area-inset-top)) 1.25rem 2rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+    gap: 0.25rem;
+    transform: ${props => props.open ? 'translateX(0)' : 'translateX(100%)'};
+    transition: transform 0.3s ease;
+    z-index: 1001;
+    border-left: 1px solid ${props => props.theme.colors.cardBorder};
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.4);
+    overflow-y: auto;
   }
 `;
 
@@ -174,8 +186,9 @@ export const MobileNavLink = styled.a`
   color: ${props => props.theme.colors.text};
   text-decoration: none;
   font-weight: 500;
-  padding: 0.75rem 1rem;
-  min-height: 44px;
+  font-size: 1rem;
+  padding: 0.85rem 1rem;
+  min-height: 48px;
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -183,9 +196,9 @@ export const MobileNavLink = styled.a`
   border-left: 3px solid transparent;
   border-radius: 8px;
 
-  &:hover {
+  &:active {
     color: ${props => props.theme.colors.primary};
     border-left-color: ${props => props.theme.colors.primary};
-    background: rgba(99, 102, 241, 0.05);
+    background: rgba(99, 102, 241, 0.08);
   }
 `;

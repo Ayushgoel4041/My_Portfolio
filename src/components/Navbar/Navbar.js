@@ -14,6 +14,13 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   const navItems = ['Home', 'About', 'Experience', 'Projects', 'Education', 'Skills', 'Contact'];
 
   const scrollToSection = (section) => {
@@ -50,7 +57,11 @@ const Navbar = () => {
           ))}
         </S.NavLinks>
 
-        <S.MobileMenuButton onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <S.MobileMenuButton
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+        >
           <S.Hamburger open={mobileMenuOpen}>
             <span></span>
             <span></span>
@@ -59,6 +70,7 @@ const Navbar = () => {
         </S.MobileMenuButton>
       </S.NavContent>
 
+      <S.MobileMenuOverlay open={mobileMenuOpen} onClick={() => setMobileMenuOpen(false)} />
       <S.MobileMenu open={mobileMenuOpen}>
         {navItems.map((item) => (
           <S.MobileNavLink key={item} onClick={() => scrollToSection(item)}>

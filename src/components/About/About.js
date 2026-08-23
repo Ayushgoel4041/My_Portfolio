@@ -41,30 +41,25 @@ const About = () => {
           <S.AboutTextContainer>
             <motion.div variants={itemVariants}>
               <S.AboutText>
-              I’m a Software Engineer with experience developing scalable web applications using React.js, React Native, Redux, TypeScript, and Django. I focus on building modular, component-driven systems that are maintainable, high-performing, and business-oriented.
+                Frontend Software Engineer with 3+ years building and shipping production React.js applications — component architecture, state management, and performance optimization — across e-governance, HR-tech, and logistics platforms.
               </S.AboutText>
             </motion.div>
             <motion.div variants={itemVariants}>
               <S.AboutText>
-              Currently working at INADEV, I design and develop internal platforms used across HR, management, and operations teams. I also build AI-powered features using OpenAI APIs and implement analytics tracking to improve product visibility and decision-making.
-
-              <div>I enjoy solving real-world problems, optimizing performance, and building systems that scale.</div>
+                Delivered measurable gains in load performance (35% faster), user engagement (30%), and delivery speed (20%) through code splitting, reusable component systems, and configurable workflow patterns. Comfortable owning features end-to-end, from REST API integration and state management (Redux) to polished, accessible UI in TypeScript.
+              </S.AboutText>
+            </motion.div>
+            <motion.div variants={itemVariants}>
+              <S.AboutText>
+                Track record of introducing reusable patterns and code standards that get adopted team-wide, and collaborating directly with cross-functional and client stakeholders to translate business needs into shipped features.
               </S.AboutText>
             </motion.div>
             <motion.div variants={itemVariants}>
               <S.StatsContainer>
-                {/* <S.StatItem>
-                  <S.StatNumber>50+</S.StatNumber>
-                  <S.StatLabel>Projects Completed</S.StatLabel>
-                </S.StatItem> */}
                 <S.StatItem>
-                  <S.StatNumber>2+</S.StatNumber>
+                  <S.StatNumber>3+</S.StatNumber>
                   <S.StatLabel>Years Experience</S.StatLabel>
                 </S.StatItem>
-                {/* <S.StatItem>
-                  <S.StatNumber>30+</S.StatNumber>
-                  <S.StatLabel>Happy Clients</S.StatLabel>
-                </S.StatItem> */}
               </S.StatsContainer>
             </motion.div>
           </S.AboutTextContainer>

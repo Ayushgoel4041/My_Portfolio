@@ -8,15 +8,13 @@ export const HeroContainer = styled.section`
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 6rem 2rem 2rem;
+  padding: calc(5rem + env(safe-area-inset-top)) ${props => props.theme.spacing.sectionX} 2rem;
   background: ${props => props.theme.colors.dark};
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 5rem 1.25rem 2rem;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding: 4.5rem 1rem 1.5rem;
+    padding-top: calc(4.5rem + env(safe-area-inset-top));
+    align-items: flex-start;
+    padding-bottom: 3rem;
   }
 `;
 
@@ -25,7 +23,7 @@ export const HeroContent = styled.div`
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
   z-index: 2;
 
@@ -38,36 +36,27 @@ export const HeroContent = styled.div`
 
 export const HeroTextContainer = styled.div`
   z-index: 2;
+  min-width: 0;
 `;
 
 export const Greeting = styled.p`
-  font-size: 1.25rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.25rem);
   color: ${props => props.theme.colors.textSecondary};
   margin-bottom: 0.5rem;
   font-weight: 400;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 1rem;
-  }
 `;
 
 export const Name = styled.h1`
-  font-size: 4rem;
+  font-size: clamp(2rem, 7vw, 4rem);
   font-weight: 800;
   margin-bottom: 1rem;
-  line-height: 1.2;
+  line-height: 1.15;
   display: flex;
-  gap: 1rem;
+  gap: clamp(0.5rem, 2vw, 1rem);
   flex-wrap: wrap;
 
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 2.5rem;
+  @media (max-width: ${props => props.theme.breakpoints.tablet}) {
     justify-content: center;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    font-size: 2rem;
-    gap: 0.5rem;
   }
 `;
 
@@ -84,7 +73,7 @@ export const NameText = styled.span`
 `;
 
 export const Title = styled.h2`
-  font-size: 2.5rem;
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
   font-weight: 600;
   margin-bottom: 1.5rem;
   display: flex;
@@ -92,13 +81,8 @@ export const Title = styled.h2`
   flex-wrap: wrap;
   color: ${props => props.theme.colors.textSecondary};
 
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 1.5rem;
+  @media (max-width: ${props => props.theme.breakpoints.tablet}) {
     justify-content: center;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    font-size: 1.25rem;
   }
 `;
 
@@ -109,18 +93,17 @@ export const TitleWord = styled.span`
 `;
 
 export const Description = styled.p`
-  font-size: 1.1rem;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
   color: ${props => props.theme.colors.textSecondary};
   margin-bottom: 2rem;
   line-height: 1.8;
   max-width: 500px;
+  word-wrap: break-word;
 
   @media (max-width: ${props => props.theme.breakpoints.tablet}) {
     max-width: 100%;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 0.95rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 `;
 
@@ -134,9 +117,14 @@ export const ButtonContainer = styled.div`
     justify-content: center;
   }
 
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
+  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
+    flex-direction: column;
+    width: 100%;
     gap: 0.75rem;
-    justify-content: center;
+
+    > div {
+      width: 100%;
+    }
   }
 `;
 
@@ -150,22 +138,24 @@ export const PrimaryButton = styled.button`
   color: white;
   border: none;
   border-radius: 50px;
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 2vw, 1rem);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: ${props => props.theme.shadows.glow};
   box-sizing: border-box;
+  white-space: nowrap;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.6);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.6);
+    }
   }
 
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    height: 44px;
-    padding: 0 1.5rem;
-    font-size: 0.95rem;
+  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
+    width: 100%;
+    height: 46px;
   }
 `;
 
@@ -179,22 +169,24 @@ export const SecondaryButton = styled.a`
   color: ${props => props.theme.colors.text};
   border: 2px solid ${props => props.theme.colors.primary};
   border-radius: 50px;
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 2vw, 1rem);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.3s ease;
   box-sizing: border-box;
+  white-space: nowrap;
 
-  &:hover {
-    background: ${props => props.theme.colors.primary};
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &:hover {
+      background: ${props => props.theme.colors.primary};
+      transform: translateY(-2px);
+    }
   }
 
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    height: 44px;
-    padding: 0 1.5rem;
-    font-size: 0.95rem;
+  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
+    width: 100%;
+    height: 46px;
   }
 `;
 
@@ -202,24 +194,22 @@ export const HeroVisual = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 500px;
+  height: clamp(220px, 40vw, 500px);
+  min-width: 0;
 
   @media (max-width: ${props => props.theme.breakpoints.tablet}) {
-    height: 350px;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    height: 280px;
+    height: clamp(180px, 30vw, 280px);
   }
 
   @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    height: 220px;
+    height: 180px;
   }
 `;
 
 export const CanvasContainer = styled.div`
   width: 100%;
   height: 100%;
+  max-width: 400px;
 `;
 
 export const ScrollIndicator = styled.div`
@@ -228,6 +218,10 @@ export const ScrollIndicator = styled.div`
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
+
+  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
+    display: none;
+  }
 `;
 
 export const ScrollArrow = styled.div`
@@ -244,12 +238,13 @@ export const BackgroundElements = styled.div`
   bottom: 0;
   overflow: hidden;
   z-index: 1;
+  pointer-events: none;
 `;
 
 export const Blob1 = styled.div`
   position: absolute;
-  width: 500px;
-  height: 500px;
+  width: min(500px, 80vw);
+  height: min(500px, 80vw);
   background: ${props => props.theme.colors.gradient};
   border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
   opacity: 0.1;
@@ -272,8 +267,8 @@ export const Blob1 = styled.div`
 
 export const Blob2 = styled.div`
   position: absolute;
-  width: 400px;
-  height: 400px;
+  width: min(400px, 70vw);
+  height: min(400px, 70vw);
   background: ${props => props.theme.colors.gradientSecondary};
   border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
   opacity: 0.1;
@@ -293,8 +288,8 @@ export const Blob2 = styled.div`
 
 export const Blob3 = styled.div`
   position: absolute;
-  width: 300px;
-  height: 300px;
+  width: min(300px, 60vw);
+  height: min(300px, 60vw);
   background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
   border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%;
   opacity: 0.1;

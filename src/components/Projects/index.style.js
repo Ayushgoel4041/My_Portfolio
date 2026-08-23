@@ -1,43 +1,26 @@
 import styled from 'styled-components';
 
 export const ProjectsContainer = styled.section`
-  padding: 6rem 2rem;
+  padding: ${props => props.theme.spacing.section} ${props => props.theme.spacing.sectionX};
   max-width: 1200px;
   margin: 0 auto;
-  min-height: 100vh;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 4rem 1.25rem;
-    min-height: auto;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding: 3rem 1rem;
-  }
+  width: 100%;
 `;
 
 export const SectionTitle = styled.div`
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
 
   h2 {
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 5vw, 3rem);
     font-weight: 700;
     color: ${props => props.theme.colors.text};
-
-    @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-      font-size: 2rem;
-    }
-
-    @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-      font-size: 1.75rem;
-    }
   }
 
   &::after {
     content: '';
     display: block;
-    width: 80px;
+    width: clamp(60px, 15vw, 80px);
     height: 4px;
     background: ${props => props.theme.colors.gradient};
     margin: 1rem auto 0;
@@ -55,46 +38,41 @@ export const TitleHighlight = styled.span`
 export const ProjectsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: clamp(1rem, 3vw, 2rem);
   align-items: stretch;
 
   @media (max-width: ${props => props.theme.breakpoints.tablet}) {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
   }
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
   }
-
 `;
 
 export const ProjectGridItem = styled.div`
   min-height: 100%;
   display: flex;
+  min-width: 0;
 `;
 
 export const ProjectCard = styled.div`
-  background: ${props => props.theme.colors.darkSecondary};
+  background: ${props => props.theme.colors.cardBg};
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid ${props => props.theme.colors.cardBorder};
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   flex: 1;
   width: 100%;
+  backdrop-filter: blur(8px);
 
-  &:hover {
-    transform: translateY(-12px) scale(1.02);
-    border-color: ${props => props.theme.colors.primary};
-    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.25);
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
+  @media (hover: hover) {
     &:hover {
-      transform: translateY(-6px);
+      transform: translateY(-10px);
+      border-color: ${props => props.theme.colors.primary};
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.25);
     }
   }
 `;
@@ -102,20 +80,9 @@ export const ProjectCard = styled.div`
 export const ProjectImageContainer = styled.div`
   position: relative;
   width: 100%;
-  height: 220px;
-  min-height: 220px;
+  height: clamp(160px, 30vw, 220px);
   flex-shrink: 0;
   overflow: hidden;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    height: 200px;
-    min-height: 200px;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    height: 180px;
-    min-height: 180px;
-  }
 `;
 
 export const ProjectImage = styled.img`
@@ -125,7 +92,7 @@ export const ProjectImage = styled.img`
   transition: transform 0.3s ease;
 
   ${ProjectCard}:hover & {
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 `;
 
@@ -135,7 +102,7 @@ export const ProjectOverlay = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -148,23 +115,25 @@ export const ProjectOverlay = styled.div`
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     opacity: 1;
-    background: rgba(15, 23, 42, 0.7);
+    background: rgba(15, 23, 42, 0.75);
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+    background: rgba(15, 23, 42, 0.75);
   }
 `;
 
 export const ProjectLinks = styled.div`
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
   justify-content: center;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    gap: 0.75rem;
-  }
+  padding: 0.5rem;
 `;
 
 export const ProjectLink = styled.a`
-  padding: 0.8rem 1.5rem;
+  padding: 0.7rem 1.25rem;
   background: ${props => props.theme.colors.gradient};
   color: white;
   text-decoration: none;
@@ -175,72 +144,53 @@ export const ProjectLink = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
 
-  &:hover {
-    transform: scale(1.1);
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 0.75rem 1.25rem;
-    font-size: 0.9rem;
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.05);
+    }
   }
 `;
 
 export const ProjectContent = styled.div`
-  padding: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 0;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 1.25rem;
-  }
+  min-width: 0;
 `;
 
 export const ProjectTitle = styled.h3`
-  font-size: 1.5rem;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
   font-weight: 700;
   color: ${props => props.theme.colors.text};
   margin-bottom: 0.5rem;
-  flex-shrink: 0;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 1.25rem;
-  }
+  line-height: 1.3;
+  word-wrap: break-word;
 `;
 
 export const ProjectDescription = styled.p`
   color: ${props => props.theme.colors.textSecondary};
   line-height: 1.6;
   margin-bottom: 1rem;
-  font-size: 0.95rem;
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
   flex: 1;
-  min-height: 4.8em;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 0.9rem;
-    min-height: 4.2em;
-  }
+  word-wrap: break-word;
 `;
 
 export const ProjectTech = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  gap: 0.4rem;
 `;
 
 export const TechTag = styled.span`
-  padding: 0.4rem 0.8rem;
+  padding: 0.35rem 0.7rem;
   background: rgba(99, 102, 241, 0.1);
   border: 1px solid rgba(99, 102, 241, 0.3);
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
   color: ${props => props.theme.colors.primary};
   font-weight: 500;
 `;

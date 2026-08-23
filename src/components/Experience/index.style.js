@@ -1,46 +1,29 @@
 import styled from 'styled-components';
 
 export const ExperienceContainer = styled.section`
-  padding: 6rem 2rem;
+  padding: ${props => props.theme.spacing.section} ${props => props.theme.spacing.sectionX};
   max-width: 1200px;
   margin: 0 auto;
-  min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 4rem 1.25rem;
-    min-height: auto;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding: 3rem 1rem;
-  }
 `;
 
 export const SectionTitle = styled.div`
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
 
   h2 {
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 5vw, 3rem);
     font-weight: 700;
     color: ${props => props.theme.colors.text};
-
-    @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-      font-size: 2rem;
-    }
-
-    @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-      font-size: 1.75rem;
-    }
   }
 
   &::after {
     content: '';
     display: block;
-    width: 80px;
+    width: clamp(60px, 15vw, 80px);
     height: 4px;
     background: ${props => props.theme.colors.gradient};
     margin: 1rem auto 0;
@@ -57,7 +40,9 @@ export const TitleHighlight = styled.span`
 
 export const TimelineContainer = styled.div`
   position: relative;
-  padding-left: 2rem;
+  padding-left: clamp(1rem, 3vw, 2rem);
+  max-width: 100%;
+  overflow: hidden;
 
   &::before {
     content: '';
@@ -68,111 +53,114 @@ export const TimelineContainer = styled.div`
     width: 2px;
     background: ${props => props.theme.colors.gradient};
   }
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding-left: 1.5rem;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding-left: 1.25rem;
-  }
 `;
 
 export const TimelineItem = styled.div`
   position: relative;
-  margin-bottom: 3rem;
-  padding-left: 3rem;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding-left: 2rem;
-  }
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  padding-left: clamp(1.5rem, 4vw, 3rem);
+  max-width: 100%;
 `;
 
 export const TimelineMarker = styled.div`
   position: absolute;
-  left: -1.5rem;
-  top: 0;
-  width: 20px;
-  height: 20px;
+  left: calc(-1 * clamp(0.65rem, 2vw, 1.5rem) - 6px);
+  top: 0.25rem;
+  width: clamp(12px, 3vw, 20px);
+  height: clamp(12px, 3vw, 20px);
   border-radius: 50%;
   background: ${props => props.theme.colors.gradient};
-  border: 4px solid ${props => props.theme.colors.dark};
+  border: 3px solid ${props => props.theme.colors.dark};
   box-shadow: ${props => props.theme.shadows.glow};
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    left: -1rem;
-    width: 15px;
-    height: 15px;
-  }
+  flex-shrink: 0;
 `;
 
 export const TimelineContent = styled.div`
-  background: ${props => props.theme.colors.darkSecondary};
-  padding: 2rem;
+  background: ${props => props.theme.colors.cardBg};
+  padding: ${props => props.theme.spacing.card};
   border-radius: 15px;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid ${props => props.theme.colors.cardBorder};
   transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  max-width: 100%;
+  overflow: hidden;
+  word-wrap: break-word;
 
-  &:hover {
-    transform: translateX(10px);
-    border-color: ${props => props.theme.colors.primary};
-    box-shadow: ${props => props.theme.shadows.glow};
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: 1.5rem;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.smallMobile}) {
-    padding: 1.25rem;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateX(8px);
+      border-color: ${props => props.theme.colors.primary};
+      box-shadow: ${props => props.theme.shadows.glow};
+    }
   }
 `;
 
 export const ExperiencePeriod = styled.div`
   color: ${props => props.theme.colors.primary};
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
   margin-bottom: 0.5rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 `;
 
 export const ExperienceTitle = styled.h3`
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 3vw, 1.5rem);
   font-weight: 700;
   color: ${props => props.theme.colors.text};
   margin-bottom: 0.5rem;
-
-  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    font-size: 1.25rem;
-  }
+  line-height: 1.35;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 `;
 
 export const ExperienceCompany = styled.div`
   color: ${props => props.theme.colors.secondary};
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  margin-bottom: 0.25rem;
+  word-wrap: break-word;
+`;
+
+export const ExperienceLocation = styled.div`
+  color: ${props => props.theme.colors.textSecondary};
+  font-weight: 500;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
   margin-bottom: 1rem;
 `;
 
-export const ExperienceDescription = styled.p`
+export const ExperienceDescription = styled.div`
   color: ${props => props.theme.colors.textSecondary};
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+`;
+
+export const DescriptionItem = styled.div`
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 `;
 
 export const TechStack = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 `;
 
 export const TechTag = styled.span`
-  padding: 0.4rem 0.8rem;
+  padding: 0.35rem 0.7rem;
   background: rgba(99, 102, 241, 0.1);
   border: 1px solid rgba(99, 102, 241, 0.3);
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
   color: ${props => props.theme.colors.primary};
   font-weight: 500;
+  word-break: break-word;
+  line-height: 1.3;
 `;
